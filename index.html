@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics: My Cosmic Adventure</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b, #fb5607);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Math Elements */
+        .math-particle {
+            position: fixed;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            pointer-events: none;
+            z-index: 1;
+            animation: floatAround 15s linear infinite;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Hero Section with 3D Effect */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .hero-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            margin: 0 20px;
+            transform: rotateX(5deg) rotateY(-5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-content:hover {
+            transform: rotateX(0deg) rotateY(0deg) scale(1.02);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.6;
+        }
+
+        /* Crazy Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #ff006e, #8338ec);
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-8px) scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(255, 0, 110, 0.5);
+            background: linear-gradient(45deg, #8338ec, #3a86ff);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Sections with Unique Designs */
+        .section {
+            padding: 100px 0;
+            display: none;
+            position: relative;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 60px 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            margin: 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #06ffa5, #ffbe0b, #fb5607);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Psychedelic Love Reasons */
+        .love-reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff);
+            padding: 35px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            transform: translateY(0) rotate(0deg);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-15px) rotate(5deg) scale(1.05);
+            box-shadow: 0 25px 50px rgba(255, 0, 110, 0.4);
+        }
+
+        .reason-card:hover::before {
+            animation: shimmer 1s ease-in-out;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .reason-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Explosive Fun Facts */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, #06ffa5, #ffbe0b, #fb5607);
+            padding: 30px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fact-card:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 20px 40px rgba(6, 255, 165, 0.4);
+            animation: wiggle 0.5s ease-in-out;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: scale(1.1) rotate(3deg); }
+            25% { transform: scale(1.1) rotate(-3deg); }
+            75% { transform: scale(1.1) rotate(3deg); }
+        }
+
+        .fact-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Neon Calculator */
+        .calculator {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 450px;
+            margin: 50px auto;
+            box-shadow: 0 0 50px rgba(6, 255, 165, 0.3), inset 0 0 50px rgba(255, 255, 255, 0.1);
+            border: 2px solid #06ffa5;
+        }
+
+        .calc-display {
+            background: linear-gradient(135deg, #0f0f23, #1a1a2e);
+            color: #06ffa5;
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 2rem;
+            text-align: right;
+            margin-bottom: 25px;
+            min-height: 40px;
+            border: 2px solid #06ffa5;
+            box-shadow: inset 0 0 20px rgba(6, 255, 165, 0.2);
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px #06ffa5;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .calc-btn {
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            color: white;
+            border: none;
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 110, 0.4);
+            background: linear-gradient(135deg, #8338ec, #3a86ff);
+        }
+
+        .calc-btn.operator {
+            background: linear-gradient(135deg, #06ffa5, #ffbe0b);
+        }
+
+        .calc-btn.operator:hover {
+            background: linear-gradient(135deg, #ffbe0b, #fb5607);
+        }
+
+        .calc-btn.equals {
+            background: linear-gradient(135deg, #fb5607, #ff006e);
+        }
+
+        .calc-btn.equals:hover {
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+        }
+
+        /* Morphing Back Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.2) rotate(360deg);
+            box-shadow: 0 15px 40px rgba(255, 0, 110, 0.6);
+        }
+
+        /* Story Section Special Effects */
+        .story-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(131, 56, 236, 0.1));
+            border-radius: 15px;
+            border-left: 5px solid #06ffa5;
+            transition: all 0.3s ease;
+        }
+
+        .story-text:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(131, 56, 236, 0.2));
+            box-shadow: 0 10px 30px rgba(6, 255, 165, 0.2);
+        }
+
+        /* Responsive Magic */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-content {
+                padding: 40px 25px;
+                transform: none;
+            }
+            
+            .section-content {
+                padding: 40px 25px;
+                margin: 15px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 250px;
+                margin: 5px 0;
+            }
+            
+            .calculator {
+                margin: 30px 15px;
+                padding: 25px;
+            }
+        }
+
+        /* Special Hover Effects for Sections */
+        .section-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animated Background Shapes */
+        .bg-shape {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: floatShape 20s linear infinite;
+            z-index: -1;
+        }
+
+        .bg-shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            background: #ff006e;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bg-shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            background: #8338ec;
+            top: 60%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .bg-shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            background: #06ffa5;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(30px) rotate(240deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Shapes -->
+    <div class="bg-shape"></div>
+    <div class="bg-shape"></div>
+    <div class="bg-shape"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>🌟 MATHEMATICS 🌟</h1>
+            <p>✨ My Cosmic Adventure Through Numbers & Beyond! ✨</p>
+            <p>🚀 Join me on this wild journey through the most colorful, creative, and mind-blowing subject in the universe! 🌈</p>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showSection('why-love')">💖 Why I'm Obsessed</button>
+                <button class="nav-btn" onclick="showSection('fun-facts')">🤯 Mind-Blowing Facts</button>
+                <button class="nav-btn" onclick="showSection('calculator')">🔥 Neon Calculator</button>
+                <button class="nav-btn" onclick="showSection('story')">📚 My Epic Story</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why I Love Math Section -->
+    <section class="section" id="why-love">
+        <div class="container">
+            <div class="section-content">
+                <h2>💖 Why Mathematics Stole My Heart</h2>
+                <p style="font-size: 1.4rem; text-align: center; margin-bottom: 40px;">Mathematics isn't just a subject—it's pure MAGIC! ✨ Here's why I'm absolutely obsessed:</p>
+                
+                <div class="love-reasons">
+                    <div class="reason-card">
+                        <h3>🧩 Ultimate Puzzle Master</h3>
+                        <p>Every equation is like a treasure hunt! The thrill of cracking the code and finding that perfect solution gives me goosebumps every single time!</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>🌍 Universal Superpower</h3>
+                        <p>Math is literally the same on Earth, Mars, and in distant galaxies! It's like having a cosmic passport that works everywhere in the universe!</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>🧠 Brain Transformation</h3>
+                        <p>Math rewired my brain to see patterns everywhere! Now I spot mathematical beauty in music, art, nature, and even in my morning coffee swirl!</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>🎨 Hidden Artist</h3>
+                        <p>Who says math isn't creative? Fractals, geometric art, and mathematical sculptures prove that numbers can create the most stunning masterpieces!</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>🔮 Future Predictor</h3>
+                        <p>Math lets me predict the future! From weather patterns to stock markets, mathematical models help us peek into tomorrow!</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3>💫 Pure Elegance</h3>
+                        <p>There's something absolutely breathtaking about a perfectly elegant proof. It's like poetry written in the language of logic!</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="nav-btn" onclick="showSection('home')">🏠 Back to Cosmic Home</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fun Facts Section -->
+    <section class="section" id="fun-facts">
+        <div class="container">
+            <div class="section-content">
+                <h2>🤯 Mind-Blowing Mathematical Wonders</h2>
+                <p style="font-size: 1.4rem; text-align: center; margin-bottom: 40px;">Prepare to have your mind completely BLOWN! 🚀 These facts will make you see math in a whole new light:</p>
+                
+                <div class="facts-grid">
+                    <div class="fact-card" onclick="showFactDetail(1)">
+                        <div class="fact-number">🥧 π</div>
+                        <p><strong>Pi is INFINITE!</strong> We've calculated over 31 trillion digits, but we only need 39 digits to measure the entire observable universe's circumference!</p>
+                    </div>
+                    <div class="fact-card" onclick="showFactDetail(2)">
+                        <div class="fact-number">♾️ ∞</div>
+                        <p><strong>Infinity has SIZES!</strong> Some infinities are literally bigger than others! The infinity of real numbers dwarfs the infinity of counting numbers!</p>
+                    </div>
+                    <div class="fact-card" onclick="showFactDetail(3)">
+                        <div class="fact-number">🎯 0!</div>
+                        <p><strong>Zero factorial equals ONE!</strong> 0! = 1 might seem crazy, but it makes the mathematical universe perfectly balanced!</p>
+                    </div>
+                    <div class="fact-card" onclick="showFactDetail(4)">
+                        <div class="fact-number">✨ φ</div>
+                        <p><strong>Golden Ratio is EVERYWHERE!</strong> From sunflower spirals to your face proportions, 1.618... is nature's favorite number!</p>
+                    </div>
+                    <div class="fact-card" onclick="showFactDetail(5)">
+                        <div class="fact-number">🌟 e</div>
+                        <p><strong>Euler's number is MAGICAL!</strong> e appears in compound interest, population growth, and even the shape of hanging chains!</p>
+                    </div>
+                    <div class="fact-card" onclick="showFactDetail(6)">
+                        <div class="fact-number">🔢 √2</div>
+                        <p><strong>First irrational discovery!</strong> Ancient Greeks discovered √2 can't be written as a fraction, breaking their mathematical worldview!</p>
+                    </div>
+                    <div class="fact-card" onclick="showFactDetail(7)">
+                        <div class="fact-number">🎲 1/7</div>
+                        <p><strong>Magical repeating pattern!</strong> 1/7 = 0.142857142857... The digits 142857 repeat forever in the same order!</p>
+                    </div>
+                    <div class="fact-card" onclick="showFactDetail(8)">
+                        <div class="fact-number">🌀 Fibonacci</div>
+                        <p><strong>Nature's secret code!</strong> 1,1,2,3,5,8,13... This sequence appears in flower petals, pinecones, and galaxy spirals!</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="nav-btn" onclick="showSection('home')">🏠 Back to Cosmic Home</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section" id="calculator">
+        <div class="container">
+            <div class="section-content">
+                <h2>🔥 Neon Calculator Experience</h2>
+                <p style="font-size: 1.4rem; text-align: center; margin-bottom: 30px;">Experience the pure JOY of calculation with my custom-built neon calculator! ⚡ Every button press is a celebration of mathematical power!</p>
+                
+                <div class="calculator">
+                    <div class="calc-display" id="display">0</div>
+                    <div class="calc-buttons">
+                        <button class="calc-btn" onclick="clearDisplay()">🔄 C</button>
+                        <button class="calc-btn" onclick="deleteLast()">⌫</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('/')">/</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('*')">×</button>
+                        
+                        <button class="calc-btn" onclick="appendToDisplay('7')">7</button>
+                        <button class="calc-btn" onclick="appendToDisplay('8')">8</button>
+                        <button class="calc-btn" onclick="appendToDisplay('9')">9</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('-')">-</button>
+                        
+                        <button class="calc-btn" onclick="appendToDisplay('4')">4</button>
+                        <button class="calc-btn" onclick="appendToDisplay('5')">5</button>
+                        <button class="calc-btn" onclick="appendToDisplay('6')">6</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('+')">+</button>
+                        
+                        <button class="calc-btn" onclick="appendToDisplay('1')">1</button>
+                        <button class="calc-btn" onclick="appendToDisplay('2')">2</button>
+                        <button class="calc-btn" onclick="appendToDisplay('3')">3</button>
+                        <button class="calc-btn equals" onclick="calculate()" style="grid-row: span 2;">🚀 =</button>
+                        
+                        <button class="calc-btn" onclick="appendToDisplay('0')" style="grid-column: span 2;">0</button>
+                        <button class="calc-btn" onclick="appendToDisplay('.')">.</button>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-size: 1.2rem; margin-top: 30px;">💡 <strong>Pro Tip:</strong> You can also use your keyboard! Try typing numbers and operators!</p>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="nav-btn" onclick="showSection('home')">🏠 Back to Cosmic Home</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Story Section -->
+    <section class="section" id="story">
+        <div class="container">
+            <div class="section-content">
+                <h2>📚 My Epic Mathematical Adventure</h2>
+                <p style="font-size: 1.4rem; text-align: center; margin-bottom: 40px;">Buckle up for the most colorful journey through my mathematical universe! 🌈✨</p>
+                
+                <div class="story-text">
+                    <strong>🌱 The Spark (Elementary School):</strong> It all began when my teacher showed us how numbers dance in patterns! I was mesmerized watching the Fibonacci sequence spiral through sunflower seeds. That moment, I knew math wasn't just numbers—it was pure MAGIC! ✨
+                </div>
+                
+                <div class="story-text">
+                    <strong>🔍 The Mystery Solver (Middle School):</strong> Algebra arrived like a superhero power! Suddenly, I could solve mysteries with X and Y as my sidekicks. Every equation was a secret code waiting to be cracked. I felt like a mathematical detective uncovering universal truths! 🕵️‍♀️
+                </div>
+                
+                <div class="story-text">
+                    <strong>🚀 The Universe Opener (High School):</strong> Calculus BLEW MY MIND! 🤯 Learning that the same math describing a falling apple also explains how planets dance around stars? That's when I realized math is the universe's secret language!
+                </div>
+                
+                <div class="story-text">
+                    <strong>💎 The Beauty Discovery:</strong> I discovered that math isn't about getting "the right answer"—it's about the breathtaking elegance of proofs, the satisfaction of logical reasoning, and the way concepts connect like a cosmic web of understanding!
+                </div>
+                
+                <div class="story-text">
+                    <strong>🌟 The Everyday Magic (Today):</strong> Now I see math EVERYWHERE! In the spiral of my coffee cream, the rhythm of music, the symmetry of architecture, and even in the algorithms that power my favorite apps. Math taught me that there's always more than one path to a solution!
+                </div>
+                
+                <div class="story-text" style="background: linear-gradient(135deg, rgba(6, 255, 165, 0.2), rgba(255, 190, 11, 0.2)); border-left: 5px solid #ff006e; font-size: 1.4rem; text-align: center;">
+                    <strong>🎯 The Ultimate Truth:</strong> Mathematics didn't just teach me numbers—it taught me how to THINK, how to DREAM, and how to see the incredible beauty hidden in the logical structure of our universe! 🌌💫
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="nav-btn" onclick="showSection('home')">🏠 Back to Cosmic Home</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Morphing Back to Top Button -->
+    <button class="back-to-top" onclick="showSection('home')" title="Back to Cosmic Home">🚀</button>
+
+    <script>
+        // Create floating math particles
+        function createMathParticle() {
+            const particles = ['π', '∑', '∞', '∫', '√', 'φ', 'θ', 'α', 'β', 'γ', '∆', '∇', '≈', '≠', '≤', '≥', '±', '∴', '∵', '⊕'];
+            const particle = document.createElement('div');
+            particle.className = 'math-particle';
+            particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particle.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 15000);
+        }
+
+        // Create particles continuously
+        setInterval(createMathParticle, 2000);
+
+        // Section Navigation with Smooth Transitions
+        function showSection(sectionId) {
+            // Hide all sections with fade effect
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                setTimeout(() => {
+                    section.classList.remove('active');
+                }, 300);
+            });
+            
+            // Hide/show hero section
+            const hero = document.getElementById('home');
+            if (sectionId === 'home') {
+                hero.style.display = 'flex';
+                hero.style.opacity = '0';
+                setTimeout(() => {
+                    hero.style.opacity = '1';
+                }, 50);
+            } else {
+                hero.style.opacity = '0';
+                setTimeout(() => {
+                    hero.style.display = 'none';
+                    // Show selected section with fade in
+                    const targetSection = document.getElementById(sectionId);
+                    targetSection.classList.add('active');
+                    targetSection.style.opacity = '0';
+                    setTimeout(() => {
+                        targetSection.style.opacity = '1';
+                    }, 50);
+                }, 300);
+            }
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Enhanced Calculator Functions
+        let display = document.getElementById('display');
+        let currentInput = '0';
+        let shouldResetDisplay = false;
+
+        function appendToDisplay(value) {
+            if (shouldResetDisplay) {
+                currentInput = '';
+                shouldResetDisplay = false;
+            }
+            
+            if (currentInput === '0' && value !== '.') {
+                currentInput = value;
+            } else {
+                currentInput += value;
+            }
+            
+            display.textContent = currentInput;
+            
+            // Add visual feedback
+            display.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                display.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            display.textContent = currentInput;
+            
+            // Add clear animation
+            display.style.background = 'linear-gradient(135deg, #ff006e, #8338ec)';
+            setTimeout(() => {
+                display.style.background = 'linear-gradient(135deg, #0f0f23, #1a1a2e)';
+            }, 200);
+        }
+
+        function deleteLast() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            display.textContent = currentInput;
+        }
+
+        function calculate() {
+            try {
+                let expression = currentInput.replace(/×/g, '*');
+                let result = eval(expression);
+                
+                if (!isFinite(result)) {
+                    display.textContent = '🤯 Error!';
+                    currentInput = '0';
+                } else {
+                    result = Math.round(result * 100000000) / 100000000;
+                    display.textContent = result;
+                    currentInput = result.toString();
+                    
+                    // Celebration animation for successful calculation
+                    display.style.background = 'linear-gradient(135deg, #06ffa5, #ffbe0b)';
+                    display.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        display.style.background = 'linear-gradient(135deg, #0f0f23, #1a1a2e)';
+                        display.style.transform = 'scale(1)';
+                    }, 500);
+                }
+                
+                shouldResetDisplay = true;
+            } catch (error) {
+                display.textContent = '🤯 Oops!';
+                currentInput = '0';
+                shouldResetDisplay = true;
+            }
+        }
+
+        // Enhanced Fun Facts with Colorful Alerts
+        function showFactDetail(factNumber) {
+            const messages = {
+                1: "🥧 Pi (π) is the ultimate mathematical celebrity! It's been calculated to over 31 trillion digits, but here's the mind-blowing part: we only need 39 digits of pi to calculate the circumference of the entire observable universe to the accuracy of a hydrogen atom! Talk about overkill! 🌌",
+                2: "♾️ Georg Cantor discovered that infinity comes in different SIZES! The set of real numbers is 'more infinite' than the set of counting numbers. It's like discovering that some forevers are longer than other forevers! 🤯",
+                3: "🎯 0! = 1 because there's exactly ONE way to arrange zero objects: do absolutely nothing! This seemingly weird definition makes countless mathematical formulas work like magic. It's the mathematical equivalent of 'the absence of chaos is perfect order!' ✨",
+                4: "✨ The Golden Ratio (φ ≈ 1.618) is nature's favorite proportion! It appears in flower petals, seashells, hurricanes, galaxies, and even in the proportions of the human body. Artists and architects have used it for centuries because it's naturally pleasing to our eyes! 🌻",
+                5: "🌟 Euler's number (e ≈ 2.718) is everywhere! It governs compound interest (making your money grow), population growth, radioactive decay, and even the shape of a hanging chain. It's like the universe's growth constant! 📈",
+                6: "🔢 The discovery of √2 being irrational completely shattered the ancient Greek belief that all numbers could be expressed as simple fractions. Legend says the Pythagorean who discovered this was thrown overboard from a ship for revealing this 'dangerous' truth! 🌊",
+                7: "🎲 1/7 creates the most beautiful repeating decimal: 0.142857142857... The digits 142857 repeat forever! Even more amazing: multiply 142857 by 2, 3, 4, 5, or 6, and you get the same digits in different orders! 🔄",
+                8: "🌀 The Fibonacci sequence (1,1,2,3,5,8,13...) is nature's secret code! Count the spirals in a sunflower, pinecone, or nautilus shell - they're always Fibonacci numbers! It's like nature is doing math everywhere! 🌻"
+            };
+            
+            // Create a colorful custom alert
+            const alertDiv = document.createElement('div');
+            alertDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff);
+                color: white;
+                padding: 30px;
+                border-radius: 20px;
+                max-width: 500px;
+                text-align: center;
+                font-size: 1.2rem;
+                line-height: 1.6;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            `;
+            
+            alertDiv.innerHTML = `
+                <div style="margin-bottom: 20px;">${messages[factNumber]}</div>
+                <button onclick="this.parentElement.remove()" style="
+                    background: linear-gradient(45deg, #06ffa5, #ffbe0b);
+                    color: white;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 25px;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    font-weight: bold;
+                ">🚀 Amazing!</button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            // Auto remove after 10 seconds
+            setTimeout(() => {
+                if (alertDiv.parentElement) {
+                    alertDiv.remove();
+                }
+            }, 10000);
+        }
+
+        // Add CSS for pop-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes popIn {
+                0% { transform: translate(-50%, -50%) scale(0) rotate(180deg); opacity: 0; }
+                100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Enhanced Keyboard Support
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+            
+            if (document.getElementById('calculator').classList.contains('active')) {
+                if ('0123456789.'.includes(key)) {
+                    appendToDisplay(key);
+                } else if ('+-*/'.includes(key)) {
+                    appendToDisplay(key === '*' ? '×' : key);
+                } else if (key === 'Enter' || key === '=') {
+                    calculate();
+                } else if (key === 'Escape' || key === 'c' || key === 'C') {
+                    clearDisplay();
+                } else if (key === 'Backspace') {
+                    deleteLast();
+                }
+            }
+        });
+
+        // Initialize with particles and home section
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+            // Create initial burst of particles
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createMathParticle, i * 500);
+            }
+        });
+
+        // Add some interactive hover effects
+        document.addEventListener('mousemove', function(e) {
+            const cursor = document.createElement('div');
+            cursor.style.cssText = `
+                position: fixed;
+                width: 10px;
+                height: 10px;
+                background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                left: ${e.clientX - 5}px;
+                top: ${e.clientY - 5}px;
+                animation: cursorFade 1s ease-out forwards;
+            `;
+            document.body.appendChild(cursor);
+            
+            setTimeout(() => cursor.remove(), 1000);
+        });
+
+        // Add cursor fade animation
+        const cursorStyle = document.createElement('style');
+        cursorStyle.textContent = `
+            @keyframes cursorFade {
+                0% { opacity: 1; transform: scale(1); }
+                100% { opacity: 0; transform: scale(2); }
+            }
+        `;
+        document.head.appendChild(cursorStyle);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988f88955086a095',t:'MTc1OTUyNjk1MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
